@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+langchain
+langchain-community
+langgraph
+chromadb
+sentence-transformers
+librosa
+scenedetect[opencv]
+opencv-python
+groq
+pydantic
+python-dotenv
+ffmpeg-python
+numpy
