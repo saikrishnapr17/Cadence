@@ -1,4 +1,4 @@
-# Cadence - AI-Powered Video Editor
+# CuePoint - AI-Powered Video Editor
 
 An intelligent video editing system that analyzes audio beats and video content to suggest precise cut points. Built with FastAPI, LangGraph, and advanced computer vision/audio processing.
 
@@ -25,11 +25,11 @@ An intelligent video editing system that analyzes audio beats and video content 
 ## Project Structure
 
 ```
-cadence/
+CuePoint/
 ├── main.py                      # FastAPI entry point
 ├── requirements.txt             # Python dependencies
 ├── .env.example                 # Environment template
-├── cadence/
+├── CuePoint/
 │   ├── api/
 │   │   ├── routes.py           # /ingest and /cut endpoints
 │   │   └── schemas.py          # Pydantic models
@@ -54,7 +54,7 @@ cadence/
 ### 1. Clone and Navigate
 
 ```bash
-cd /Users/saikrishnapuranam/Downloads/Cadence
+cd /Users/saikrishnapuranam/Downloads/CuePoint
 ```
 
 ### 2. Create Virtual Environment
@@ -79,8 +79,8 @@ cp .env.example .env
 Edit `.env` and add your Groq API key:
 ```
 GROQ_API_KEY=your_groq_api_key_here
-CHROMA_DB_PATH=./cadence_chroma_db
-DOCS_PATH=./cadence/docs
+CHROMA_DB_PATH=./CuePoint_chroma_db
+DOCS_PATH=./CuePoint/docs
 ```
 
 ### 5. Run the Server
@@ -114,7 +114,7 @@ Documents are automatically ingested on first startup, but you can trigger manua
 ```bash
 curl -X POST http://localhost:8000/ingest \
   -H "Content-Type: application/json" \
-  -d '{"docs_dir": "./cadence/docs"}'
+  -d '{"docs_dir": "./CuePoint/docs"}'
 ```
 
 Response:
@@ -164,8 +164,8 @@ The LangGraph agent runs these nodes in sequence:
 ## Environment Variables
 
 - `GROQ_API_KEY`: Your Groq API key (required for LLM functionality)
-- `CHROMA_DB_PATH`: Path to ChromaDB storage (default: `./cadence_chroma_db`)
-- `DOCS_PATH`: Path to RAG documents (default: `./cadence/docs`)
+- `CHROMA_DB_PATH`: Path to ChromaDB storage (default: `./CuePoint_chroma_db`)
+- `DOCS_PATH`: Path to RAG documents (default: `./CuePoint/docs`)
 - `HOST`: API server host (default: `127.0.0.1`)
 - `PORT`: API server port (default: `8000`)
 
@@ -243,7 +243,7 @@ apt-get install ffmpeg  # Ubuntu/Debian
 The system will still work but skip LLM refinement. Suggestions will be based purely on correlation analysis.
 
 ### ChromaDB Errors
-Delete `./cadence_chroma_db` and restart to reinitialize.
+Delete `./CuePoint_chroma_db` and restart to reinitialize.
 
 ### Video Format Issues
 Ensure video is in a common format (MP4, MOV, AVI) with audio stream present.
